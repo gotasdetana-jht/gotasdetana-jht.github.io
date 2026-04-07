@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css?family=Work+Sans:200");
+
+/* Set up CSS variables with colors used on card gradients */
+:root {
+	--orange: #ff851b;
+	--yellow: #ffdc00;
+	--green: #2ecc40;
+	--fuschia: #b10dc9;
+	--blue: #b5c2e3;
+}
+
+*,
+*:before,
+*:after {
+	box-sizing: inherit;
+}
+
+.back p {
+	font-size: 0.6em;
+	line-height: 1.2;
+}
+
+.stat-callout-container {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+	grid-gap: 10px;
+}
+
+@media (max-width: 700px) {
+	.stat-callout-container {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 420px) {
+	.stat-callout-container {
+		grid-template-columns: 1fr;
+	}
+}
+
+.flipper {
+	font-size: 1.125em;
+	padding: 0 0.5em;
+}
+
+.flipper .front,
+.flipper .back {
+	color: #5f378d;
+	padding: 1em 1.5em;
+	text-shadow: 0 2px 2px rgba(70, 85, 95, 0.2);
+	min-height: 250px;
+	display: grid;
+	justify-content: center;
+	align-items: center;
+	font-size: 1em;
+}
+
+.flipper .front,
+.flipper .back {
+	background: var(--blue);
+	box-shadow: 0px 7px 10px 10px rgba(0, 0, 0, 0.2);
+	transition: 0.6s ease-in-out;
+}
+
+.flipper .back {
+	background: linear-gradient(30deg, var(#5f378d), var(#fff));
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.tip1 .front {
+	background: linear-gradient(30deg, var(#fff), var(#fff));
+}
+
+.tip2 .front {
+	background: linear-gradient(30deg, var(#fff), var(#fff));
+}
+
+.tip3 .front {
+	background: linear-gradient(30deg, #fff, var(#fff));
+}
+
+.tip4 .front {
+	background: linear-gradient(30deg, var(--green), var(--yellow));
+}
+
+.flipper {
+	transition: all 0.6s ease-in-out;
+	transform-style: preserve-3d;
+	perspective: 400px;
+	position: relative;
+}
+
+.flipper:hover {
+	transform: rotateY(180deg);
+}
+
+.front,
+.back {
+	backface-visibility: hidden;
+}
+.front {
+	transform: rotateY(0deg);
+}
+.back {
+ 	transform: rotateY(180deg);
+	z-index: -1;
+}
